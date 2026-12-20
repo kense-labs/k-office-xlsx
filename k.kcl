@@ -1,6 +1,6 @@
 package {
     name = "office_xlsx"
-    version = "0.2.0"
+    version = "0.2.1"
     license = "MIT"
     edition = "2026"
     description = "K1381 K 工作簿交换 (用户界面 / 办公应用)"
