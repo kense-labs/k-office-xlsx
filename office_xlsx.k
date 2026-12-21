@@ -4,11 +4,11 @@ import .internal.package;
 import .internal.xml;
 struct Cell { sheet: i64 = 0, address: u8[..12] = "", value: u8[..256] = "", formula: u8[..256] = "", style: i64 = 0, cached: bool = false, }
 struct Book { names: u8[..100][16] = [default<u8[..100]>(); 16], sheets: i64 = 0, pages: i64 = 0, styles: i64 = 0, count: i64 = 0, cells: Cell[128] = [Cell { .. }; 128], preview_only: bool = true, }
-fn xlsx_diagnostic(rc: i64) -> const u8[:] {
+inline fn xlsx_diagnostic(rc: i64) -> const u8[:] {
     let errors = ["ok", "invalid package", "missing workbook part", "unsupported structure", "invalid cell", "preview limit"];
     if rc < 0 || rc >= errors.len { return "unknown"; } return errors[rc];
 }
-fn style_index(header: const u8[:], count: i64) -> i64 {
+inline fn style_index(header: const u8[:], count: i64) -> i64 {
     let attr = xml::attr(header, "s"); if attr.len == 0 { return 0; }
     let n, ok = parse_int(attr); if !ok || n < 0 || n >= count { return -1; } return n;
 }

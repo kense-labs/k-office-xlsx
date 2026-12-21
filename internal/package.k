@@ -4,7 +4,7 @@ import .archive_zip;
 import .archive_deflate;
 struct Entry { name: u8[..150] = "", begin: i64 = 0, length: i64 = 0, bytes: i64 = 0, crc: i64 = 0, method: i64 = 0, }
 struct Index { entries: Entry[128] = [Entry { .. }; 128], count: i64 = 0, }
-fn field(b: const u8[:], p: i64, n: i64) -> i64 {
+inline fn field(b: const u8[:], p: i64, n: i64) -> i64 {
     if n < 1 || n > 4 || p < 0 || p > b.len - n { return -1; } return archive_zip::little(b, p, n);
 }
 fn scan(b: const u8[:], out: Index&) -> bool {
